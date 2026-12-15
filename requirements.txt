@@ -1,0 +1,9 @@
+fastapi
+flask
+google-api-python-client
+google-auth-oauthlib
+numpy
+pydantic
+requests
+stripe
+uvicorn
