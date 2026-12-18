@@ -1,3 +1,4 @@
+_NO_WIN_FLAG = getattr(__import__('subprocess'), 'CREATE_NO_WINDOW', 0)
 import json
 import os
 import subprocess
@@ -36,10 +37,10 @@ def section_1_b2b_import_and_preview():
     print("=" * 78)
     imp = os.path.join(ROOT, "modules", "import_agency_leads.py")
     if os.path.exists(imp):
-        subprocess.run([sys.executable, imp], cwd=ROOT, check=False)
+        subprocess.run([sys.executable, imp], cwd=ROOT, check=False, creationflags=_NO_WIN_FLAG)
     print("\n--- DRY-RUN PREVIEW: TOMORROW'S 15-EMAIL BATCH (ZERO EMAILS SENT) ---")
     disp = os.path.join(ROOT, "modules", "autonomous_outreach_dispatcher.py")
-    subprocess.run([sys.executable, disp, "--limit", "15"], cwd=ROOT, check=False)
+    subprocess.run([sys.executable, disp, "--limit", "15"], cwd=ROOT, check=False, creationflags=_NO_WIN_FLAG)
 
 
 def section_2_audit_29_tasks():
@@ -71,7 +72,7 @@ def section_2_audit_29_tasks():
     with open(ps_script, "w", encoding="ascii", newline="\n") as f:
         f.write("\n".join(ps_lines) + "\n")
 
-    subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", ps_script], check=False)
+    subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", ps_script], check=False, creationflags=_NO_WIN_FLAG)
     tasks = json.load(open(out_json, encoding="utf-8-sig")) if os.path.exists(out_json) else []
     if isinstance(tasks, dict):
         tasks = [tasks]

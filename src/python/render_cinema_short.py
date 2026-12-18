@@ -1,3 +1,4 @@
+_NO_WIN_FLAG = getattr(__import__('subprocess'), 'CREATE_NO_WINDOW', 0)
 import os
 os.environ["OPENBLAS_NUM_THREADS"] = "1"
 os.environ["OMP_NUM_THREADS"] = "1"
@@ -29,9 +30,9 @@ EDGES4 = [(i, j) for i in range(16) for j in range(i + 1, 16) if np.sum(np.abs(V
 
 def detect_encoder():
     try:
-        r = subprocess.run(["ffmpeg", "-hide_banner", "-encoders"], capture_output=True, text=True, timeout=6)
+        r = subprocess.run(["ffmpeg", "-hide_banner", "-encoders"], capture_output=True, text=True, timeout=6, creationflags=_NO_WIN_FLAG)
         if "h264_nvenc" in r.stdout:
-            t = subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-f", "lavfi", "-i", "color=c=black:s=128x128:d=0.1", "-c:v", "h264_nvenc", "-f", "null", "-"], capture_output=True, text=True, timeout=8)
+            t = subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-f", "lavfi", "-i", "color=c=black:s=128x128:d=0.1", "-c:v", "h264_nvenc", "-f", "null", "-"], capture_output=True, text=True, timeout=8, creationflags=_NO_WIN_FLAG)
             if t.returncode == 0:
                 return ("h264_nvenc", ["-c:v", "h264_nvenc", "-preset", "p4", "-cq", "18", "-pix_fmt", "yuv420p"])
     except Exception:
@@ -71,7 +72,7 @@ def synth_warm_female(text, out_mp3, accent="Irish"):
 
 
 def audio_dur(path):
-    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", path], capture_output=True, text=True)
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", path], capture_output=True, text=True, creationflags=_NO_WIN_FLAG)
     try:
         return max(4.0, float(r.stdout.strip()))
     except Exception:
@@ -263,7 +264,7 @@ def main():
         for p in parts:
             f.write("file '" + p.replace("\\", "/") + "'\n")
     out_mp4 = os.path.join(SHORTS_DIR, args.short_file)
-    res = subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", "-movflags", "+faststart", out_mp4], capture_output=True, text=True)
+    res = subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", "-movflags", "+faststart", out_mp4], capture_output=True, text=True, creationflags=_NO_WIN_FLAG)
     if res.returncode != 0:
         raise RuntimeError(res.stderr[:220])
     print(f"[ULTRA SHORT PASS] {out_mp4} ({os.path.getsize(out_mp4)/(1024**2):.1f} MB | Native 1080x1920 30fps 4D/5D)")

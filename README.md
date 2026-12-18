@@ -12,18 +12,17 @@ Part of the **Oracle Systems / SovereignCore** autonomous engineering portfolio 
 
 | Metric | Value |
 | :--- | :--- |
-| **Deduplicated Verified Files** | `170` (`142` Python / `27` PowerShell / `0` Linux-Bash / `1` Web-GLSL / `0` Android-Termux) |
+| **Deduplicated Verified Files** | `145` (`143` Python / `1` PowerShell / `0` Linux-Bash / `1` Web-GLSL / `0` Android-Termux) |
 | **Core Stack** | Python 3.11+, PowerShell 5.1, Stripe API, Shopify Liquid, Printify API, YouTube API v3 |
 | **Security Posture** | Automated pre-commit secret firewall (`.env`, API keys, tokens, and SQLite databases excluded by design) |
 | **Quality Gate** | 100% Python AST compile-verified + PowerShell AST verified + GitHub Actions CI |
-| **Last Verified Sync** | `2026-12-17 18:00:37 EST` |
+| **Last Verified Sync** | `2026-12-18 09:01:51 EST` |
 
 ## Key Python Modules
 
 - `src/python/aura49_custom_renderer.py`
 - `src/python/aura49_intake_pipeline.py`
 - `src/python/autocreate_printify_codex.py`
-- `src/python/autonomous_youtube_bot.py`
 - `src/python/b2b_auto_closer_443.py`
 - `src/python/b2b_client_acquisition_engine.py`
 - `src/python/b2b_funnel_analytics.py`
@@ -45,26 +44,12 @@ Part of the **Oracle Systems / SovereignCore** autonomous engineering portfolio 
 - `src/python/content_visual_002.py`
 - `src/python/content_visual_003.py`
 - `src/python/content_visual_004.py`
-- *...and 117 additional verified Python modules under `src/python/`.*
+- `src/python/content_visual_005.py`
+- *...and 118 additional verified Python modules under `src/python/`.*
 
 ## PowerShell Automation Scripts
 
-- `scripts/powershell/Deploy_B2B_ClientEngine_and_LegacyBridge.ps1`
-- `scripts/powershell/Deploy_CRM_Dedupe_Wave2_and_SocialSetup.ps1`
-- `scripts/powershell/Deploy_Growth_SEO_and_CloudPrep.ps1`
-- `scripts/powershell/Export-TikTokCodexCatalog.ps1`
-- `scripts/powershell/Finalize_YouTube_Autopilot_and_Cleanup.ps1`
 - `scripts/powershell/Fix-TikTokXlsx.ps1`
-- `scripts/powershell/Fix_Store3D_and_GitHub.ps1`
-- `scripts/powershell/Fix_YouTube308_and_Live4D5D_Store.ps1`
-- `scripts/powershell/Publish_Real_4D5D_To_YouTube.ps1`
-- `scripts/powershell/Retry_Full_4D5D_YouTube_Uploads.ps1`
-- `scripts/powershell/Run-ClutchTikTokAll.ps1`
-- `scripts/powershell/build_pronode_leads.ps1`
-- `scripts/powershell/fix_stripe_tiers.ps1`
-- `scripts/powershell/fulfill_aura49_order.ps1`
-- `scripts/powershell/generate_pronode_outreach.ps1`
-- *...and 12 additional PowerShell automation scripts under `scripts/powershell/`.*
 
 ## Web, Storefront & 4D/5D Shader Assets
 

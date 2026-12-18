@@ -1,3 +1,8 @@
+# === SOVEREIGN_OOO_GUARD_V2 ===
+_OOO_TRIGGERS = ('automatic response','auto-reply','autoreply','out of office','traveling today','slower to respond','thank you for reaching out','high volume of project inquiries','+noreply','noreply')
+def _permanent_checkout_url(sku='fullstorefront'):
+    return f'https://sovereigncore-gateway.onrender.com/catalog?sku={sku}&src=b2b_autoclose'
+# === END_SOVEREIGN_OOO_GUARD_V2 ===
 import base64
 import json
 import os

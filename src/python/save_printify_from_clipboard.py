@@ -1,3 +1,4 @@
+_NO_WIN_FLAG = getattr(__import__('subprocess'), 'CREATE_NO_WINDOW', 0)
 import os, subprocess, sys, requests
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -5,7 +6,7 @@ ENV_FP = os.path.join(ROOT, ".env")
 
 raw = subprocess.check_output(
     ["powershell", "-NoProfile", "-Command", "Get-Clipboard -Raw"], text=True
-)
+, creationflags=_NO_WIN_FLAG)
 tok = "".join(raw.split())
 if not tok.startswith("eyJ"):
     print("[ERR] Clipboard does not hold a Printify JWT token. Click 'Copy to clipboard' in Printify and re-run.")

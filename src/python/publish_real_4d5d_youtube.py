@@ -1,3 +1,4 @@
+_NO_WIN_FLAG = getattr(__import__('subprocess'), 'CREATE_NO_WINDOW', 0)
 import argparse
 import glob
 import io
@@ -130,7 +131,7 @@ def prepare_dsl_upload_file(src_mp4, max_mb=140.0):
         "-maxrate", "2200k", "-bufsize", "4400k", "-pix_fmt", "yuv420p",
         "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", opt_mp4,
     ]
-    res = subprocess.run(cmd, capture_output=True, text=True)
+    res = subprocess.run(cmd, capture_output=True, text=True, creationflags=_NO_WIN_FLAG)
     if res.returncode == 0 and os.path.exists(opt_mp4) and os.path.getsize(opt_mp4) > 5 * 1024 * 1024:
         print(f"  [DSL-OPT PASS] Ready -> {os.path.basename(opt_mp4)} ({os.path.getsize(opt_mp4)/(1024**2):.1f} MB)")
         return opt_mp4
