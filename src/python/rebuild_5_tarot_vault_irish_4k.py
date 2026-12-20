@@ -1,3 +1,11 @@
+import subprocess as _sv_sp
+_SV_NOWIN = getattr(_sv_sp, 'CREATE_NO_WINDOW', 0)
+if _SV_NOWIN and not getattr(_sv_sp, '_sv_studio_nowin', False):
+    _or, _op, _oc = _sv_sp.run, _sv_sp.Popen, _sv_sp.check_output
+    _sv_sp.run = lambda *a, **kw: _or(*a, **{**kw, 'creationflags': kw.get('creationflags', _SV_NOWIN)})
+    _sv_sp.Popen = lambda *a, **kw: _op(*a, **{**kw, 'creationflags': kw.get('creationflags', _SV_NOWIN)})
+    _sv_sp.check_output = lambda *a, **kw: _oc(*a, **{**kw, 'creationflags': kw.get('creationflags', _SV_NOWIN)})
+    _sv_sp._sv_studio_nowin = True
 import gc
 import os
 import shutil

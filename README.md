@@ -12,11 +12,11 @@ Part of the **Oracle Systems / SovereignCore** autonomous engineering portfolio 
 
 | Metric | Value |
 | :--- | :--- |
-| **Deduplicated Verified Files** | `145` (`143` Python / `1` PowerShell / `0` Linux-Bash / `1` Web-GLSL / `0` Android-Termux) |
+| **Deduplicated Verified Files** | `150` (`147` Python / `2` PowerShell / `0` Linux-Bash / `1` Web-GLSL / `0` Android-Termux) |
 | **Core Stack** | Python 3.11+, PowerShell 5.1, Stripe API, Shopify Liquid, Printify API, YouTube API v3 |
 | **Security Posture** | Automated pre-commit secret firewall (`.env`, API keys, tokens, and SQLite databases excluded by design) |
 | **Quality Gate** | 100% Python AST compile-verified + PowerShell AST verified + GitHub Actions CI |
-| **Last Verified Sync** | `2026-12-18 09:01:51 EST` |
+| **Last Verified Sync** | `2026-12-20 02:02:20 EST` |
 
 ## Key Python Modules
 
@@ -40,16 +40,17 @@ Part of the **Oracle Systems / SovereignCore** autonomous engineering portfolio 
 - `src/python/clean_crm_and_patch_closer.py`
 - `src/python/clone_codex_to_connected_printify_shop.py`
 - `src/python/codex_daily_drop_scheduler.py`
+- `src/python/codex_engine.py`
 - `src/python/content_visual_001.py`
 - `src/python/content_visual_002.py`
 - `src/python/content_visual_003.py`
 - `src/python/content_visual_004.py`
-- `src/python/content_visual_005.py`
-- *...and 118 additional verified Python modules under `src/python/`.*
+- *...and 122 additional verified Python modules under `src/python/`.*
 
 ## PowerShell Automation Scripts
 
 - `scripts/powershell/Fix-TikTokXlsx.ps1`
+- `scripts/powershell/SovereignCore_Full_Fix_Render_Deploy.ps1`
 
 ## Web, Storefront & 4D/5D Shader Assets
 
